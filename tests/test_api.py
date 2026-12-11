@@ -18,3 +18,7 @@ def test_flux_complet_post_puis_get():
 
     # TP2-A : relisez la commande avec client.get("/orders/ORD-1"),
     # puis vérifiez le code 200 et le total (20.0).
+    response_get = client.get("/orders/ORD-1")
+    assert response_get.status_code == 200
+    assert response_get.json()["total"] == 20.0
+
