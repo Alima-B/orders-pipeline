@@ -15,23 +15,23 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
-      - run: pytest-q
-      - run: mkdocs build--strict
+      - run: pytest -q
+      - run: mkdocs build --strict
 
   build-and-smoke:
-    needs : quality        # ne démarre que si quality réussi
-    runs-on : ubuntu-latest
-    steps : 
-      - uses : actions/checkout@v4
-      - name : Créer l'environnement
-        run: docker compose up-d--build app
+    needs: quality        # ne démarre que si quality réussit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Créer l'environnement
+        run: docker compose up -d --build app
       - name: Vérifier que l'API répond
         run: |
           for i in $(seq 1 15); do
-            curl-fs localhost:8000/health && exit 0
+            curl -fs http://localhost:8000/health && exit 0
             sleep 2
           done
           exit 1
       - name: Détruire l'environnement
         if: always()   # même si la vérification a échoué
-        run: docker compose down-v
+        run: docker compose down -v
